@@ -4,8 +4,8 @@
 - Developed an Automatic Water Level Control System using Ultrasonic Sensors, Arduino Uno/ESP8266, and automated pump control mechanisms.
 - Designed a real-time water level monitoring system based on ultrasonic wave reflection and non-contact distance measurement principles.
 - Implemented threshold-based automatic pump ON/OFF control using microcontroller-based signal processing and control logic.
-- Integrated safety mechanisms including overflow protection, dry-run prevention, and fault detection for reliable system operation.
-- Applied embedded systems and IoT concepts for efficient water management, automation, and reduced manual intervention.
+- Used two limits (full at 20 cm or less, empty at 50 cm or more) so the pump does not switch on and off around one level.
+- Applied embedded systems concepts for efficient water management, automation, and reduced manual intervention.
 - Explored future-ready features such as IoT integration, remote monitoring, advanced analytics, and energy-efficient system design.
 
 # Project Flowchart
@@ -19,17 +19,13 @@
 6. If water level reaches upper threshold:
    - Pump turns OFF
    - Overflow is prevented
-7. Safety mechanisms monitor:
-   - Overflow condition
-   - Dry-run condition
-   - Sensor or pump faults
-8. System continuously monitors and updates water level automatically in real time.
+7. System continuously monitors and updates water level automatically in real time.
 
 # Results & Conclusion
 - Successfully demonstrated an automated water level monitoring and pump control system using ultrasonic sensing technology.
-- Achieved accurate non-contact water level measurement without direct exposure of the sensor to water.
+- Measured distance without the sensor touching the water. Readings were not logged, so accuracy is not stated.
+- In the recorded bench demo, a card was used in place of the water surface.
 - Reduced manual intervention by automating pump operation based on predefined threshold levels.
-- Implemented overflow prevention and dry-run protection to improve operational safety and reliability.
-- Demonstrated that ultrasonic sensors provide high accuracy, durability, reliability, and low maintenance for water management applications.
-- Validated the suitability of the system for residential tanks, irrigation systems, industrial liquid monitoring, sewage treatment plants, and flood monitoring applications.
+- Future work: dry-run protection, fault detection, a backup float switch, and testing on a real tank.
+- Possible uses after further testing: residential tanks, irrigation systems, and industrial liquid monitoring.
 - Concluded that integrating ultrasonic sensors with microcontrollers and IoT technologies can significantly improve water conservation, operational efficiency, and smart water management systems.
