@@ -22,47 +22,43 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 
 **1. The problem**
 
-- People switch on the water pump and forget it. The tank overflows, and water is wasted.
-- I worked in a team of four. I wrote the Arduino code and the report, and shared the wiring and testing.
+People switch on a water pump and forget to switch it off, so the tank overflows and water is wasted. I worked in a team of four. I wrote the Arduino code and the report, and I shared the wiring and testing.
 
 **2. The basic idea**
 
-- To control the pump, we need to know only one thing: how far the water is from the top.
-- Sound travels at a known speed. So if we time an echo, we know the distance.
-- A short distance means a full tank, and a long distance means an empty one.
+To control the pump, the system needs to know only one thing: how far the water is from the top of the tank. Sound travels at a known speed, so measuring the time of an echo gives the distance. A short distance means the tank is full, and a long distance means it is empty.
 
 **3. What we chose, and why**
 
-- An ultrasonic sensor, because it measures from above and doesn’t touch the water, so there is less rust and dirt.
-- An Arduino, because the job is small: read one sensor and switch a few signals.
-- Two limits, not one. With one, small waves would switch the pump on and off again and again.
+Three decisions shaped the design.
+
+- **Ultrasonic sensor:** It measures from above without touching the water, so there is less rust and dirt.
+- **Arduino:** The task is small: read one sensor and switch a few signals.
+- **Two limits instead of one:** With a single limit, small waves would switch the pump on and off repeatedly.
 
 **4. How it works**
 
-- The sensor sends a sound pulse, and the Arduino times the echo.
-- Time × 0.01723 gives the distance in centimeters. For example, 1,160 microseconds is about 20 cm.
-- 20 cm or less means full: the code sends the signal to stop the pump.
-- 50 cm or more means empty: it sends the signal to run the pump. In between, nothing changes.
+The sensor sends a sound pulse, and the Arduino measures the time until the echo returns. It then calculates the distance and compares it with the two limits.
+
+- **20 cm or less:** The tank is full, so the code sends the signal to stop the pump.
+- **50 cm or more:** The tank is empty, so the code sends the signal to run the pump.
+- **In between:** Nothing changes.
 
 **5. The result**
 
-- We tested the full and empty rules on a bench, with a card in place of water.
-- We did not record readings, so I can’t give an accuracy number.
+We tested both limits on a bench, using a card in place of the water surface. We did not record the readings, so I cannot state the accuracy.
 
-**6. Where it can fail**
+**6. What can go wrong**
 
-- Sensors like this often can’t measure closer than 20 to 25 cm, so my “full” limit is too near.
-- If the sensor is unplugged, the reading is probably 0. The code would think the tank is full and stop the pump, with no warning.
-- If there is no water to pump, the pump would run dry.
+Sensors of this type often cannot measure closer than 20 to 25 cm, so the “full” limit is too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without any warning. If there is no water to pump, the pump would run dry.
 
 **7. What I would do next**
 
-- Move “full” to about 30 cm, use several readings and warn when no echo returns.
-- Then test it on a real tank, with a backup float switch.
+I would move the “full” limit to about 30 cm, use several readings instead of one, and give a warning when no echo returns. I would then test the system on a real tank with a backup float switch.
 
 **8. What I learned**
 
-- Check what the sensor can really measure before choosing the limits.
+The range of a sensor should be checked before the limits are chosen.
 
 ## In one picture
 
