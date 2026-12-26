@@ -20,15 +20,15 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 
 ## The project, start to end
 
-**1. The problem**
+### 1. The problem
 
 People switch on a water pump and forget to switch it off, so the tank overflows and water is wasted. I worked in a team of four. I wrote the Arduino code and the report, and I shared the wiring and testing.
 
-**2. The basic idea**
+### 2. The basic idea
 
 To control the pump, the system needs to know only one thing: how far the water is from the top of the tank. Sound travels at a known speed, so measuring the time of an echo gives the distance. A short distance means the tank is full, and a long distance means it is empty.
 
-**3. What we chose, and why**
+### 3. What we chose, and why
 
 Three decisions shaped the design.
 
@@ -36,7 +36,7 @@ Three decisions shaped the design.
 - **Arduino:** The task is small: read one sensor and switch a few signals.
 - **Two limits instead of one:** With a single limit, small waves would switch the pump on and off repeatedly.
 
-**4. How it works**
+### 4. How it works
 
 The sensor sends a sound pulse, and the Arduino measures the time until the echo returns. It then calculates the distance and compares it with the two limits.
 
@@ -44,26 +44,26 @@ The sensor sends a sound pulse, and the Arduino measures the time until the echo
 - **50 cm or more:** The tank is empty, so the code sends the signal to run the pump.
 - **In between:** Nothing changes.
 
-**5. The result**
+### 5. The result
 
 We tested both limits on a bench, using a card in place of the water surface. We did not record the readings, so I cannot state the accuracy.
 
-**6. What can go wrong**
+### 6. What can go wrong
 
 Sensors of this type often cannot measure closer than 20 to 25 cm, so the “full” limit is too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without any warning. If there is no water to pump, the pump would run dry.
 
-**7. What I would do next**
+### 7. What I would do next
 
 I would move the “full” limit to about 30 cm, use several readings instead of one, and give a warning when no echo returns. I would then test the system on a real tank with a backup float switch.
 
-**8. What I learned**
+### 8. What I learned
 
 The range of a sensor should be checked before the limits are chosen.
 
 ## In one picture
 
 ```mermaid
-flowchart TD
+flowchart LR
     S0["<b>Measure</b><br/>The sensor sends a sound pulse and times the echo"]
     S1["<b>Calculate</b><br/>The Arduino turns that time into a water level"]
     S2["<b>Compare</b><br/>The level is checked against two thresholds"]
@@ -97,7 +97,7 @@ Click a line to open it.
 </details>
 
 <details>
-<summary><b>Pins used, in full</b></summary>
+<summary><b>Pins used</b></summary>
 
 | Arduino pin | Used for | Tank full | Tank empty |
 |---|---|---|---|
