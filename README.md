@@ -20,29 +20,43 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 
 ## The project, start to end
 
-**1. The problem**<br>
-People switch on the water pump and forget it. The tank overflows, and water is wasted.
+**1. The problem**
 
-**2. My part**<br>
-In a team of four, I wrote the Arduino code and the report, and shared the wiring and testing.
+- People switch on the water pump and forget it.
+- The tank overflows, and water is wasted.
 
-**3. How it measures**<br>
-A sensor above the water sends a sound pulse and times the echo. The Arduino turns that time into a distance. A short distance means a full tank.
+**2. My part**
 
-**4. How it decides**<br>
-At 20 cm or less, the code sends the signal to stop the pump. At 50 cm or more, it sends the signal to run it. In between, nothing changes.
+- Team of four.
+- I wrote the Arduino code and the report, and shared the wiring and testing.
 
-**5. Why two limits**<br>
-With only one, small waves near that level would switch the pump on and off again and again.
+**3. How it measures**
 
-**6. The result**<br>
-On the bench, we moved a card closer and further away to act as the water. The full and empty rules were tested this way.
+- A sensor above the water sends a sound pulse.
+- The Arduino times the echo and turns it into a distance.
+- Short distance means a full tank.
 
-**7. What I would fix**<br>
-Sensors like this often can’t measure closer than 20 to 25 cm, so my “full” limit is too near. I would move it to about 30 cm, use several readings and warn when no echo returns.
+**4. How it decides**
 
-**8. What I learned**<br>
-Check what the sensor can really measure before choosing limits, and write down the test readings.
+- 20 cm or less: tank is full, signal to stop the pump.
+- 50 cm or more: tank is empty, signal to run the pump.
+- In between: nothing changes.
+
+**5. The result**
+
+- We tested the full and empty rules on a bench.
+- A card moved closer and further away to act as the water.
+
+**6. What I would fix**
+
+- Move “full” to about 30 cm. Sensors like this often can’t measure closer than 20 to 25 cm.
+- Use several readings, not one.
+- Warn when no echo returns.
+
+**7. What I learned**
+
+- Check what the sensor can really measure before choosing limits.
+- Write down the test readings.
 
 ## In one picture
 
@@ -55,6 +69,78 @@ flowchart TD
     S4["<b>Repeat</b><br/>The level is checked continuously"]
     S0 --> S1 --> S2 --> S3 --> S4
 ```
+
+## Questions and answers
+
+Click a line to open it.
+
+<details>
+<summary><b>What questions</b></summary>
+
+**What parts did you use?**<br>
+An Arduino Uno, a waterproof ultrasonic sensor, a small pump, a buzzer and a breadboard circuit.
+
+**What does the code do?**<br>
+It measures the distance, compares it with two limits, sends the pump signals and sounds the buzzer.
+
+**What is the biggest limit?**<br>
+It was tested with a card on a bench, not in a real tank, and we didn’t record readings.
+
+**What was your own part?**<br>
+I wrote the Arduino code and the report, and shared the wiring and testing.
+
+</details>
+
+<details>
+<summary><b>Why questions</b></summary>
+
+**Why an ultrasonic sensor?**<br>
+It measures from above without touching the water, so there is less rust and dirt.
+
+**Why two limits and not one?**<br>
+With one, small waves near that level would switch the pump on and off again and again.
+
+**Why 20 cm and 50 cm?**<br>
+They were set for the bench test. For a real tank, I would measure its height first.
+
+**Why an Arduino?**<br>
+It is low-cost and simple, and the job is small: read one sensor and switch a few signals.
+
+</details>
+
+<details>
+<summary><b>How questions</b></summary>
+
+**How do you get distance from sound?**<br>
+Echo time in microseconds × 0.01723 gives centimeters. Sound travels there and back, so only half counts.
+
+**How does that work with real numbers?**<br>
+1,160 microseconds × 0.01723 is about 20 cm, so the tank counts as full.
+
+**How accurate is it?**<br>
+We didn’t record readings, so I can’t give a number. I would check it against a ruler.
+
+**How does temperature affect it?**<br>
+Sound moves faster in warm air. A 10 °C change moves the reading by about 2%.
+
+</details>
+
+<details>
+<summary><b>What if questions</b></summary>
+
+**What if the sensor is unplugged?**<br>
+The reading is probably 0, so the code would think the tank is full and stop the pump. I would treat 0 as an error and sound an alarm.
+
+**What if one reading is wrong?**<br>
+The pump could switch by mistake. I would use the middle value of several readings.
+
+**What if there is no water to pump?**<br>
+The pump would run dry, because there is no sensor on the supply side. I would add one.
+
+**What if you put it in a real home?**<br>
+It needs a weatherproof case, safe pump wiring and a backup float switch.
+
+</details>
 
 ## More details
 
@@ -165,35 +251,6 @@ delay(10);
 | **Hysteresis** | Using separate on and off points so a switch doesn’t flicker |
 | **Dry running** | A pump running with no water, which can damage it |
 | **Blind zone** | The space right in front of a sensor where it can’t measure |
-
-</details>
-
-<details>
-<summary><b>Questions you might have</b></summary>
-
-**Why did you choose 20 cm and 50 cm?**<br>
-They were set for the bench test. For a real tank I would measure its height first, then keep “full” well outside the zone where the sensor can’t see.
-
-**What if the sensor is unplugged?**<br>
-The reading is probably 0, so the code would think the tank is full and stop the pump. That avoids an overflow, but the tank could run empty with no warning. I would treat 0 as an error and sound an alarm.
-
-**Is it an IoT system?**<br>
-Not yet. It works on its own and sends messages to a laptop by cable. Wi-Fi alerts would be a next step.
-
-**Why an ultrasonic sensor?**<br>
-It measures from above without touching the water, so it doesn’t corrode.
-
-**What happens if the sensor gives a wrong reading?**<br>
-The prototype would trust it. A backup float switch at the top would be a simple safety layer.
-
-**Why use two thresholds?**<br>
-With one, small waves near the limit would switch the pump on and off repeatedly.
-
-**How accurate is it?**<br>
-We didn’t record readings, so I can’t state a number. I would check it against a ruler.
-
-**Would it work in a real home?**<br>
-The idea would. It still needs a weatherproof case, safe pump wiring and a backup sensor.
 
 </details>
 
