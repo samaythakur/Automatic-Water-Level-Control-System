@@ -1,5 +1,14 @@
 # Automatic-Water-Level-Control-System
 
+<!-- summary -->
+# Summary
+
+- **Problem:** Tanks overflow when someone forgets to switch off the pump.
+- **What I did:** In a team of four, I wrote the Arduino code and the report, and shared the wiring and testing.
+- **Result:** A bench prototype that reacts to "full" and "empty" distances.
+- **Limit:** It was tested on a bench, not on a real tank.
+- **Tools:** Arduino Uno, ESP8266, ultrasonic sensor, C/C++
+
 <!-- demo -->
 # Demo
 
