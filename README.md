@@ -1,5 +1,16 @@
 # Automatic-Water-Level-Control-System
 
+<!-- demo -->
+# Demo
+
+[![Bench test with a yellow card held under the ultrasonic sensor](images/demo.gif)](https://samaythakur.vercel.app/media/water_video.mp4)
+
+*Bench test, sped up 3 times. A card stands in for the water surface. [Watch the full video](https://samaythakur.vercel.app/media/water_video.mp4).*
+
+![Arduino, ultrasonic sensor and pump on the bench](images/setup.jpg)
+
+*The setup on the bench. Read the [report](Report/Report.pdf).*
+
 # Project Overview
 - Developed an Automatic Water Level Control System using Ultrasonic Sensors, Arduino Uno/ESP8266, and automated pump control mechanisms.
 - Designed a real-time water level monitoring system based on ultrasonic wave reflection and non-contact distance measurement principles.
