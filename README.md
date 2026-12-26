@@ -15,10 +15,10 @@
 3. [Understand the project](#understand-the-project)
 4. [How it works](#how-it-works)
 5. [Decisions and results](#decisions-and-results)
-6. [Study guide](#study-guide)
+6. [Terms and takeaways](#terms-and-takeaways)
 7. [What is in this repository](#what-is-in-this-repository)
 
-**Short on time?** Read [At a glance](#at-a-glance). **Studying it?** Go in order, then answer the questions in the [Study guide](#study-guide) without looking.
+**Short on time?** Read [At a glance](#at-a-glance). New words are explained in [Terms and takeaways](#terms-and-takeaways).
 
 ## At a glance
 
@@ -117,7 +117,7 @@ In the recorded bench test, a card held under the sensor stood in for the water 
 - Add a backup float switch and a supply-side sensor.
 - Send an alert when the pump runs but the level doesn’t rise.
 
-## Study guide
+## Terms and takeaways
 
 ### Words to know
 
@@ -135,45 +135,6 @@ In the recorded bench test, a card held under the sensor stood in for the water 
 - Two limits work better than one. They stop the pump from switching on and off again and again.
 - A sensor that doesn’t touch the water avoids rust and dirt.
 - Write down test readings. Without them, you can’t prove how accurate something is.
-
-### Test yourself
-
-Answer out loud first, then open the answer.
-
-<details>
-<summary><b>Why an ultrasonic sensor?</b></summary>
-
-It measures from above without touching the water, so it doesn’t corrode.
-
-</details>
-
-<details>
-<summary><b>What happens if the sensor gives a wrong reading?</b></summary>
-
-The prototype would trust it. A backup float switch at the top would be a simple safety layer.
-
-</details>
-
-<details>
-<summary><b>Why use two thresholds?</b></summary>
-
-With one, small waves near the limit would switch the pump on and off repeatedly.
-
-</details>
-
-<details>
-<summary><b>How accurate is it?</b></summary>
-
-We didn’t record readings, so I can’t state a number. I would check it against a ruler.
-
-</details>
-
-<details>
-<summary><b>Would it work in a real home?</b></summary>
-
-The idea would. It still needs a weatherproof case, safe pump wiring and a backup sensor.
-
-</details>
 
 ## What is in this repository
 
