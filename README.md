@@ -60,17 +60,15 @@ I would move the “full” limit to about 30 cm, use several readings instead o
 
 The range of a sensor should be checked before the limits are chosen.
 
-## In one picture
+## The steps at a glance
 
-```mermaid
-flowchart LR
-    S0["<b>Measure</b><br/>The sensor sends a sound pulse and times the echo"]
-    S1["<b>Calculate</b><br/>The Arduino turns that time into a water level"]
-    S2["<b>Compare</b><br/>The level is checked against two thresholds"]
-    S3["<b>Switch</b><br/>The pump turns on or off"]
-    S4["<b>Repeat</b><br/>The level is checked continuously"]
-    S0 --> S1 --> S2 --> S3 --> S4
-```
+| Step | What happens |
+|---|---|
+| **1. Measure** | The sensor sends a sound pulse and times the echo |
+| **2. Calculate** | The Arduino turns that time into a water level |
+| **3. Compare** | The level is checked against two thresholds |
+| **4. Switch** | The pump turns on or off |
+| **5. Repeat** | The level is checked continuously |
 
 ## More details
 
