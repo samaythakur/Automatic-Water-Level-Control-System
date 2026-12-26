@@ -22,41 +22,47 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 
 **1. The problem**
 
-- People switch on the water pump and forget it.
-- The tank overflows, and water is wasted.
+- People switch on the water pump and forget it. The tank overflows, and water is wasted.
+- I worked in a team of four. I wrote the Arduino code and the report, and shared the wiring and testing.
 
-**2. My part**
+**2. The basic idea**
 
-- Team of four.
-- I wrote the Arduino code and the report, and shared the wiring and testing.
+- To control the pump, we need to know only one thing: how far the water is from the top.
+- Sound travels at a known speed. So if we time an echo, we know the distance.
+- A short distance means a full tank, and a long distance means an empty one.
 
-**3. How it measures**
+**3. What we chose, and why**
 
-- A sensor above the water sends a sound pulse.
-- The Arduino times the echo and turns it into a distance.
-- Short distance means a full tank.
+- An ultrasonic sensor, because it measures from above and doesn’t touch the water, so there is less rust and dirt.
+- An Arduino, because the job is small: read one sensor and switch a few signals.
+- Two limits, not one. With one, small waves would switch the pump on and off again and again.
 
-**4. How it decides**
+**4. How it works**
 
-- 20 cm or less: tank is full, signal to stop the pump.
-- 50 cm or more: tank is empty, signal to run the pump.
-- In between: nothing changes.
+- The sensor sends a sound pulse, and the Arduino times the echo.
+- Time × 0.01723 gives the distance in centimeters. For example, 1,160 microseconds is about 20 cm.
+- 20 cm or less means full: the code sends the signal to stop the pump.
+- 50 cm or more means empty: it sends the signal to run the pump. In between, nothing changes.
 
 **5. The result**
 
-- We tested the full and empty rules on a bench.
-- A card moved closer and further away to act as the water.
+- We tested the full and empty rules on a bench, with a card in place of water.
+- We did not record readings, so I can’t give an accuracy number.
 
-**6. What I would fix**
+**6. Where it can fail**
 
-- Move “full” to about 30 cm. Sensors like this often can’t measure closer than 20 to 25 cm.
-- Use several readings, not one.
-- Warn when no echo returns.
+- Sensors like this often can’t measure closer than 20 to 25 cm, so my “full” limit is too near.
+- If the sensor is unplugged, the reading is probably 0. The code would think the tank is full and stop the pump, with no warning.
+- If there is no water to pump, the pump would run dry.
 
-**7. What I learned**
+**7. What I would do next**
 
-- Check what the sensor can really measure before choosing limits.
-- Write down the test readings.
+- Move “full” to about 30 cm, use several readings and warn when no echo returns.
+- Then test it on a real tank, with a backup float switch.
+
+**8. What I learned**
+
+- Check what the sensor can really measure before choosing the limits.
 
 ## In one picture
 
@@ -69,78 +75,6 @@ flowchart TD
     S4["<b>Repeat</b><br/>The level is checked continuously"]
     S0 --> S1 --> S2 --> S3 --> S4
 ```
-
-## Questions and answers
-
-Click a line to open it.
-
-<details>
-<summary><b>What questions</b></summary>
-
-**What parts did you use?**<br>
-An Arduino Uno, a waterproof ultrasonic sensor, a small pump, a buzzer and a breadboard circuit.
-
-**What does the code do?**<br>
-It measures the distance, compares it with two limits, sends the pump signals and sounds the buzzer.
-
-**What is the biggest limit?**<br>
-It was tested with a card on a bench, not in a real tank, and we didn’t record readings.
-
-**What was your own part?**<br>
-I wrote the Arduino code and the report, and shared the wiring and testing.
-
-</details>
-
-<details>
-<summary><b>Why questions</b></summary>
-
-**Why an ultrasonic sensor?**<br>
-It measures from above without touching the water, so there is less rust and dirt.
-
-**Why two limits and not one?**<br>
-With one, small waves near that level would switch the pump on and off again and again.
-
-**Why 20 cm and 50 cm?**<br>
-They were set for the bench test. For a real tank, I would measure its height first.
-
-**Why an Arduino?**<br>
-It is low-cost and simple, and the job is small: read one sensor and switch a few signals.
-
-</details>
-
-<details>
-<summary><b>How questions</b></summary>
-
-**How do you get distance from sound?**<br>
-Echo time in microseconds × 0.01723 gives centimeters. Sound travels there and back, so only half counts.
-
-**How does that work with real numbers?**<br>
-1,160 microseconds × 0.01723 is about 20 cm, so the tank counts as full.
-
-**How accurate is it?**<br>
-We didn’t record readings, so I can’t give a number. I would check it against a ruler.
-
-**How does temperature affect it?**<br>
-Sound moves faster in warm air. A 10 °C change moves the reading by about 2%.
-
-</details>
-
-<details>
-<summary><b>What if questions</b></summary>
-
-**What if the sensor is unplugged?**<br>
-The reading is probably 0, so the code would think the tank is full and stop the pump. I would treat 0 as an error and sound an alarm.
-
-**What if one reading is wrong?**<br>
-The pump could switch by mistake. I would use the middle value of several readings.
-
-**What if there is no water to pump?**<br>
-The pump would run dry, because there is no sensor on the supply side. I would add one.
-
-**What if you put it in a real home?**<br>
-It needs a weatherproof case, safe pump wiring and a backup float switch.
-
-</details>
 
 ## More details
 
@@ -179,16 +113,6 @@ Click a line to open it.
 | **9** | Output signal | On | On |
 
 Read from the code shown in the demo video. The code repeats after a 10-millisecond pause.
-
-</details>
-
-<details>
-<summary><b>Decisions and trade-offs</b></summary>
-
-| Decision | Why |
-|---|---|
-| **Ultrasonic sensor instead of a float switch** | It never touches the water, so it won’t corrode |
-| **Two thresholds instead of one** | Stops the pump from switching on and off around a single level |
 
 </details>
 
