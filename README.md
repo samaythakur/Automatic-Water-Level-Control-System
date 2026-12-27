@@ -18,7 +18,7 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 
 *The setup on the bench.*
 
-## The project, start to end
+## Project walkthrough
 
 ### 1. The problem
 
