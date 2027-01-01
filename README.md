@@ -1,6 +1,6 @@
 # Automatic Water Level Control System
 
-An Arduino measures how full a tank is using sound, and controls the pump by itself. At 20 cm from the sensor the tank counts as full, and at 50 cm it counts as empty. We tested it on a bench with a card in place of water, not on a real tank.
+This Arduino-based control system measures the water level in a tank with a non-contact ultrasonic sensor and operates the pump automatically at set limits. In a bench test, it responded correctly at both the full and empty limits.
 
 [Report](Report/Report.pdf) | [Video](https://samaythakur.vercel.app/media/water_video.mp4) | [Project page](https://samaythakur.vercel.app/#water-level-control)
 
@@ -8,7 +8,7 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 |---|---|---|---|
 | CPS & IoT internship, MSRIT | August 2024 | 4 students | Arduino Uno, ultrasonic sensor, small pump, C/C++ |
 
-## See it work
+## Demonstration
 
 [![Bench test with a yellow card held under the ultrasonic sensor](images/demo.gif)](https://samaythakur.vercel.app/media/water_video.mp4)
 
@@ -18,72 +18,47 @@ An Arduino measures how full a tank is using sound, and controls the pump by its
 
 *The setup on the bench.*
 
-## Project walkthrough
+## Introduction
 
-### 1. The problem
+Water pumps are often left running after a tank is full, which causes overflow and wastes water. The aim was to stop the pump when the tank is full and start it when the tank is empty, without a person watching it and without the sensor touching the water.
 
-People switch on a water pump and forget to switch it off, so the tank overflows and water is wasted. I worked in a team of four. I wrote the Arduino code and the report, and I shared the wiring and testing.
+It was completed by a team of four during a CPS and IoT internship at M.S. Ramaiah Institute of Technology. I wrote the Arduino code and the report, and I shared the wiring and testing.
 
-### 2. The basic idea
+## Approach
 
-To control the pump, the system needs to know only one thing: how far the water is from the top of the tank. Sound travels at a known speed, so measuring the time of an echo gives the distance. A short distance means the tank is full, and a long distance means it is empty.
+Pump control needs only one measurement, which is the distance between the sensor above the tank and the water surface. Because sound travels at a known speed, the travel time of an echo gives this distance. A short distance means a full tank, and a long distance means an empty one.
 
-### 3. What we chose, and why
+## System design
 
-Three decisions shaped the design.
+The sensor sends an ultrasonic pulse, and the Arduino Uno measures the time until the echo returns. The distance is then compared with two limits.
 
-- **Ultrasonic sensor:** It measures from above without touching the water, so there is less rust and dirt.
-- **Arduino:** The task is small: read one sensor and switch a few signals.
-- **Two limits instead of one:** With a single limit, small waves would switch the pump on and off repeatedly.
-
-### 4. How it works
-
-The sensor sends a sound pulse, and the Arduino measures the time until the echo returns. It then calculates the distance and compares it with the two limits.
-
-- **20 cm or less:** The tank is full, so the code sends the signal to stop the pump.
-- **50 cm or more:** The tank is empty, so the code sends the signal to run the pump.
-- **In between:** Nothing changes.
-
-### 5. The result
-
-We tested both limits on a bench, using a card in place of the water surface. We did not record the readings, so I cannot state the accuracy.
-
-### 6. What can go wrong
-
-Sensors of this type often cannot measure closer than 20 to 25 cm, so the “full” limit is too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without any warning. If there is no water to pump, the pump would run dry.
-
-### 7. What I would do next
-
-I would move the “full” limit to about 30 cm, use several readings instead of one, and give a warning when no echo returns. I would then test the system on a real tank with a backup float switch.
-
-### 8. What I learned
-
-The range of a sensor should be checked before the limits are chosen.
-
-## The steps at a glance
-
-| Step | What happens |
-|---|---|
-| **1. Measure** | The sensor sends a sound pulse and times the echo |
-| **2. Calculate** | The Arduino turns that time into a water level |
-| **3. Compare** | The level is checked against two thresholds |
-| **4. Switch** | The pump turns on or off |
-| **5. Repeat** | The level is checked continuously |
-
-## More details
-
-Click a line to open it.
-
-<details>
-<summary><b>The three zones</b></summary>
-
-| Distance to the water | Meaning | What the code does |
+| Distance | Meaning | What the code does |
 |---|---|---|
-| **20 cm or less** | Tank is full | Prints “tank is full”, sends the stop signals and sounds a 2-second tone |
-| **Between 20 and 50 cm** | In between | Changes nothing, so the last state stays |
-| **50 cm or more** | Tank is empty | Prints “tank is empty”, sends the run signals and sounds a 1-second tone |
+| **20 cm or less** | Full | Sends the signal to stop the pump |
+| **Between 20 and 50 cm** | In between | Keeps the previous state |
+| **50 cm or more** | Empty | Sends the signal to run the pump |
 
-</details>
+With a single limit, small waves would switch the pump on and off again and again. The use of separate on and off points is called hysteresis.
+
+## Results
+
+The prototype responded correctly at both limits in a bench test that used a card in place of the water surface. The individual readings were not recorded, so the accuracy cannot be stated.
+
+## Limitations and future work
+
+Sensors of this type often cannot measure distances below 20 to 25 cm, so the “full” limit lies too close to the sensor. Each decision uses only one reading, so a single wrong echo can switch the pump.
+
+Future work would move the “full” limit to about 30 cm, combine several readings for each decision, and give a warning when no echo returns. The system would then be tested on a real tank with a backup float switch.
+
+## Conclusion
+
+The bench test shows that two limits work for controlling the pump automatically. It also shows that the measuring range of a sensor must be checked before the limits are chosen.
+
+The [project page](https://samaythakur.vercel.app/#water-level-control) gives the complete explanation, with pictures and references.
+
+## Technical details
+
+Select a line to open it.
 
 <details>
 <summary><b>A worked example</b></summary>
@@ -111,12 +86,12 @@ Read from the code shown in the demo video. The code repeats after a 10-millisec
 </details>
 
 <details>
-<summary><b>Limits</b></summary>
+<summary><b>Detailed limitations</b></summary>
 
-- The recorded test used a card, not water, and readings were not logged. So accuracy can’t be stated.
-- “Full” is set at 20 cm, but waterproof sensors of this type often can’t measure closer than 20 to 25 cm. The limit is too near the edge of what the sensor can see.
-- If no echo comes back, the reading is probably 0, which the code would treat as full. That stops the pump, which is the safer mistake, but nobody is warned.
-- Each decision uses one reading, so one bad echo can switch the pump.
+- The recorded test used a card, not water, and readings were not logged. The accuracy therefore cannot be stated.
+- “Full” is set at 20 cm, but waterproof sensors of this type often cannot measure closer than 20 to 25 cm. The limit therefore lies too close to the sensor.
+- If no echo comes back, the reading is probably 0, which the code would treat as full. This stops the pump, which is the safer error, but no warning is given.
+- Each decision uses one reading, so a single wrong echo can switch the pump.
 - The speed of sound changes with temperature. A 10 °C change moves the reading by about 2%.
 - The buzzer tone is set to 29 Hz, but Arduino’s tone function starts at 31 Hz.
 - There is no separate sensor on the supply side to detect a dry source.
@@ -158,21 +133,21 @@ delay(10);
 </details>
 
 <details>
-<summary><b>Terms used</b></summary>
+<summary><b>Terms</b></summary>
 
-| Term | Plain meaning |
+| Term | Definition |
 |---|---|
-| **CPS** | Cyber-physical system: software that senses and controls real things |
-| **IoT** | Internet of Things: everyday devices connected to a network |
-| **Arduino Uno** | A simple board that runs one small program again and again |
-| **Ultrasonic** | Sound too high for people to hear |
-| **Hysteresis** | Using separate on and off points so a switch doesn’t flicker |
-| **Dry running** | A pump running with no water, which can damage it |
-| **Blind zone** | The space right in front of a sensor where it can’t measure |
+| **CPS** | A cyber-physical system is software that senses and controls physical processes. |
+| **IoT** | The Internet of Things means everyday devices connected to a network. |
+| **Arduino Uno** | The Arduino Uno is a small board that runs one program continuously. |
+| **Ultrasonic** | Ultrasonic sound is above the range of human hearing. |
+| **Hysteresis** | Hysteresis uses separate on and off points, so that a switch does not change repeatedly. |
+| **Dry running** | Dry running means that a pump runs with no water, which can damage it. |
+| **Blind zone** | The blind zone is the space right in front of a sensor where it cannot measure. |
 
 </details>
 
-## What is in this repository
+## Repository contents
 
 | File or folder | What it is |
 |---|---|
